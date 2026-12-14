@@ -167,6 +167,24 @@
           <p class="aide">Ex. : rythme, clarté des consignes, charge de travail, activités.</p>
           <textarea id="q2" name="q2" required></textarea>
         </div>
+
+        <fieldset class="question">
+          <legend><span class="num">3.</span>Comment évalues-tu l'enseignement de ton enseignante?</legend>
+          <div class="echelle">
+            <input type="radio" name="note_ens" id="e1" value="1"><label for="e1">1</label>
+            <input type="radio" name="note_ens" id="e2" value="2"><label for="e2">2</label>
+            <input type="radio" name="note_ens" id="e3" value="3"><label for="e3">3</label>
+            <input type="radio" name="note_ens" id="e4" value="4"><label for="e4">4</label>
+            <input type="radio" name="note_ens" id="e5" value="5"><label for="e5">5</label>
+          </div>
+          <div class="echelle-legende"><span>Insatisfaisant</span><span>Excellent</span></div>
+        </fieldset>
+
+        <div class="question">
+          <label for="q_ens"><span class="num"></span>Explique ta note. <span class="requis">*</span></label>
+          <p class="aide">Commente au moins un de ces aspects : clarté des explications, disponibilité, rétroaction sur les travaux, climat de classe.</p>
+          <textarea id="q_ens" name="q_ens" required></textarea>
+        </div>
       </section>
 
       <section>
@@ -174,7 +192,7 @@
           <h2>Partie 2 – Ma réflexion de fin de session</h2>
           <span class="badge">Journal de bord</span>
         </div>
-        <p class="note-section">Cette partie est nominative : elle complète ton journal de bord sur ton parcours scolaire.</p>
+        <p class="note-section">Cette partie est nominative : elle complète ton journal de bord sur ton parcours scolaire et ton CV de stage.</p>
 
         <div class="question">
           <label for="nom"><span class="num"></span>Prénom et nom <span class="requis">*</span></label>
@@ -182,13 +200,14 @@
         </div>
 
         <div class="question">
-          <label for="q3"><span class="num">3.</span>Qu'as-tu découvert sur le métier de technologue cette session? <span class="requis">*</span></label>
-          <p class="aide">Est-ce que ça confirme ton choix de programme? Pourquoi?</p>
+          <label for="q3"><span class="num">4.</span>La grille de cours <span class="requis">*</span></label>
+          <p class="aide">Nommez deux éléments de la grille qui vous ont appris quelque chose sur la suite de votre parcours, par exemple les suites Projet et Construction, la pondération et la cote R, l'ÉSP ou les logiciels. Expliquez en quoi chacun est important pour vous.</p>
           <textarea id="q3" name="q3" required></textarea>
         </div>
 
         <div class="question">
-          <label for="q4"><span class="num">4.</span>Quel est ton objectif pour la prochaine session, et comment vas-tu l'atteindre? <span class="requis">*</span></label>
+          <label for="q4"><span class="num">5.</span>Le CV de stage <span class="requis">*</span></label>
+          <p class="aide">Nommez une force que vous aimeriez mettre en valeur dans votre CV. Donnez un exemple concret qui la démontre : un emploi, un bénévolat ou un projet de cours.</p>
           <textarea id="q4" name="q4" required></textarea>
         </div>
       </section>
@@ -246,7 +265,7 @@
     btn.disabled = true; btn.textContent = "Envoi en cours…";
     try {
       // Deux envois séparés : la partie 1 ne contient jamais le nom.
-      await envoyer({ type: "appreciation", note: f.get("note") || "", q1: f.get("q1"), q2: f.get("q2") });
+      await envoyer({ type: "appreciation", note: f.get("note") || "", q1: f.get("q1"), q2: f.get("q2"), note_ens: f.get("note_ens") || "", q_ens: f.get("q_ens") });
       await envoyer({ type: "journal", nom: f.get("nom"), q3: f.get("q3"), q4: f.get("q4") });
       form.hidden = true;
       document.getElementById("merci").hidden = false;
