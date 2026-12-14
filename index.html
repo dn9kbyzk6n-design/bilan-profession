@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan de fin de session – Profession technologue</title>
+<style>
+  :root {
+    --papier: #f6f4ef;
+    --encre: #1f2328;
+    --gris: #6b6f76;
+    --ligne: #d9d5cc;
+    --accent: #b5552f;
+    --accent-pale: #f3e3da;
+    --blanc: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--encre);
+    background-color: var(--papier);
+    background-image:
+      linear-gradient(var(--ligne) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ligne) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
+    line-height: 1.55;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  header {
+    background: var(--encre);
+    color: var(--papier);
+    padding: 28px 28px 24px;
+    border-radius: 6px 6px 0 0;
+  }
+  .surtitre {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: #c9c4b8; margin: 0 0 6px;
+  }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .sous { margin: 8px 0 0; color: #c9c4b8; font-size: 15px; }
+  main {
+    background: var(--blanc);
+    border: 1px solid var(--ligne);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    padding: 8px 28px 28px;
+  }
+  .intro { color: var(--gris); font-size: 15px; margin: 20px 0 8px; }
+  section { margin-top: 28px; }
+  .section-tete {
+    display: flex; align-items: baseline; gap: 12px;
+    border-bottom: 2px solid var(--encre);
+    padding-bottom: 6px; margin-bottom: 4px;
+  }
+  .section-tete h2 { margin: 0; font-size: 19px; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+    background: var(--accent-pale); color: var(--accent); white-space: nowrap;
+  }
+  .note-section { color: var(--gris); font-size: 14px; margin: 6px 0 0; }
+  .question { margin-top: 22px; }
+  .question label, .question legend {
+    display: block; font-weight: 600; font-size: 16px; margin-bottom: 4px; padding: 0;
+  }
+  .num {
+    display: inline-block; min-width: 28px; color: var(--accent); font-weight: 700;
+  }
+  .aide { color: var(--gris); font-size: 14px; margin: 0 0 8px 28px; }
+  textarea, input[type="text"] {
+    width: 100%; font: inherit; color: inherit;
+    border: 1px solid var(--ligne); border-radius: 4px;
+    padding: 10px 12px; background: #fcfbf8;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  textarea:focus, input[type="text"]:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent;
+  }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .echelle { display: flex; gap: 8px; flex-wrap: wrap; margin-left: 28px; }
+  .echelle input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .echelle label {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin: 0;
+    border: 1px solid var(--ligne); border-radius: 4px; cursor: pointer;
+    font-weight: 600; background: #fcfbf8;
+  }
+  .echelle input:checked + label { background: var(--encre); color: var(--papier); border-color: var(--encre); }
+  .echelle input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .echelle-legende {
+    display: flex; justify-content: space-between; max-width: 272px;
+    margin: 6px 0 0 28px; font-size: 13px; color: var(--gris);
+  }
+  .requis { color: var(--accent); }
+  .actions { margin-top: 32px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-weight: 600; font-size: 16px;
+    background: var(--accent); color: #fff; border: 0; border-radius: 4px;
+    padding: 12px 28px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .message { font-size: 15px; }
+  .erreur { color: #a3241b; }
+  .alerte {
+    background: #fff4d6; border: 1px solid #e8c766; border-radius: 4px;
+    padding: 10px 14px; font-size: 14px; margin-top: 20px;
+  }
+  .merci { text-align: center; padding: 48px 8px 32px; }
+  .merci h2 { font-size: 26px; margin: 0 0 8px; }
+  .merci p { color: var(--gris); margin: 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) {
+    header, main { padding-left: 18px; padding-right: 18px; }
+    h1 { font-size: 23px; }
+    .aide, .echelle, .echelle-legende { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="surtitre">Technologie de l'architecture · Cégep de Saint-Laurent</p>
+    <h1>Bilan de fin de session</h1>
+    <p class="sous">Profession technologue · Automne 2026</p>
+  </header>
+
+  <main>
+    <form id="formulaire" novalidate>
+      <div id="alerte-config" class="alerte" hidden>
+        Configuration à faire : l'adresse du script Google n'est pas encore inscrite dans la page (voir SCRIPT_URL).
+      </div>
+
+      <p class="intro">
+        Le questionnaire prend environ 10 minutes. La partie 1 est anonyme : elle est enregistrée
+        séparément de ton nom. Merci de prendre le temps de répondre avec honnêteté.
+      </p>
+
+      <section>
+        <div class="section-tete">
+          <h2>Partie 1 – Ton appréciation du cours</h2>
+          <span class="badge">Anonyme</span>
+        </div>
+        <p class="note-section">Tes commentaires m'aideront à améliorer le cours pour les prochains groupes.</p>
+
+        <fieldset class="question">
+          <legend><span class="num">0.</span>Dans l'ensemble, j'ai apprécié ce cours.</legend>
+          <div class="echelle">
+            <input type="radio" name="note" id="n1" value="1"><label for="n1">1</label>
+            <input type="radio" name="note" id="n2" value="2"><label for="n2">2</label>
+            <input type="radio" name="note" id="n3" value="3"><label for="n3">3</label>
+            <input type="radio" name="note" id="n4" value="4"><label for="n4">4</label>
+            <input type="radio" name="note" id="n5" value="5"><label for="n5">5</label>
+          </div>
+          <div class="echelle-legende"><span>Pas du tout</span><span>Tout à fait</span></div>
+        </fieldset>
+
+        <div class="question">
+          <label for="q1"><span class="num">1.</span>Qu'est-ce qui t'a le plus aidé à apprendre dans ce cours? <span class="requis">*</span></label>
+          <p class="aide">Ex. : une activité, un travail, une façon d'expliquer.</p>
+          <textarea id="q1" name="q1" required></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q2"><span class="num">2.</span>Qu'est-ce qui devrait être amélioré dans ce cours? <span class="requis">*</span></label>
+          <p class="aide">Ex. : rythme, clarté des consignes, charge de travail, activités.</p>
+          <textarea id="q2" name="q2" required></textarea>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-tete">
+          <h2>Partie 2 – Ma réflexion de fin de session</h2>
+          <span class="badge">Journal de bord</span>
+        </div>
+        <p class="note-section">Cette partie est nominative : elle complète ton journal de bord sur ton parcours scolaire.</p>
+
+        <div class="question">
+          <label for="nom"><span class="num"></span>Prénom et nom <span class="requis">*</span></label>
+          <input type="text" id="nom" name="nom" autocomplete="name" required>
+        </div>
+
+        <div class="question">
+          <label for="q3"><span class="num">3.</span>Qu'as-tu découvert sur le métier de technologue cette session? <span class="requis">*</span></label>
+          <p class="aide">Est-ce que ça confirme ton choix de programme? Pourquoi?</p>
+          <textarea id="q3" name="q3" required></textarea>
+        </div>
+
+        <div class="question">
+          <label for="q4"><span class="num">4.</span>Quel est ton objectif pour la prochaine session, et comment vas-tu l'atteindre? <span class="requis">*</span></label>
+          <textarea id="q4" name="q4" required></textarea>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" id="envoyer">Envoyer mes réponses</button>
+        <span id="message" class="message" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <div id="merci" class="merci" hidden>
+      <h2>Merci!</h2>
+      <p>Tes réponses ont bien été envoyées. Bonne fin de session et bon congé des Fêtes!</p>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ▼▼▼ Colle ici l'adresse de ton application Web Google Apps Script (se termine par /exec) ▼▼▼
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRjkadhtJew52dRSSAmLKjhYihTv8q5edPifZD_UH5jXlTSvoO5wIPxOE5bTR-l3RJ/exec";
+  // ▲▲▲
+
+  const form = document.getElementById("formulaire");
+  const btn = document.getElementById("envoyer");
+  const msg = document.getElementById("message");
+  const configOk = SCRIPT_URL.startsWith("https://script.google.com/");
+  if (!configOk) document.getElementById("alerte-config").hidden = false;
+
+  function envoyer(donnees) {
+    return fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams(donnees)
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = ""; msg.className = "message";
+
+    const manquants = [...form.querySelectorAll("[required]")].filter(el => !el.value.trim());
+    if (manquants.length) {
+      msg.textContent = "Il reste des questions obligatoires (*) à remplir.";
+      msg.classList.add("erreur");
+      manquants[0].focus();
+      return;
+    }
+    if (!configOk) {
+      msg.textContent = "Le questionnaire n'est pas encore relié à la feuille de réponses.";
+      msg.classList.add("erreur");
+      return;
+    }
+
+    const f = new FormData(form);
+    btn.disabled = true; btn.textContent = "Envoi en cours…";
+    try {
+      // Deux envois séparés : la partie 1 ne contient jamais le nom.
+      await envoyer({ type: "appreciation", note: f.get("note") || "", q1: f.get("q1"), q2: f.get("q2") });
+      await envoyer({ type: "journal", nom: f.get("nom"), q3: f.get("q3"), q4: f.get("q4") });
+      form.hidden = true;
+      document.getElementById("merci").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      msg.textContent = "L'envoi n'a pas fonctionné. Vérifie ta connexion et réessaie.";
+      msg.classList.add("erreur");
+      btn.disabled = false; btn.textContent = "Envoyer mes réponses";
+    }
+  });
+</script>
+</body>
+</html>
